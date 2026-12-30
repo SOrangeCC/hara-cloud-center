@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <title>AI 池野原 · 云朵中心</title>
+    <link rel="icon" href="assets/cloud.svg" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("hara-theme") ||
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="ai.css?v=gif1" />
+    <script src="data.js" defer></script>
+    <script src="ui.js" defer></script>
+    <script src="ai.js?v=gif1" defer></script>
+  </head>
+  <body>
+    <div class="sky"></div>
+    <header>
+      <a class="glass back" href="index.html"><i data-i="left"></i>返回首页</a>
+      <div class="brand"><img src="assets/cloud.svg" alt="" />AI 池野原</div>
+      <div class="tools">
+        <button class="glass round reset" title="新对话" aria-label="新对话">
+          <i data-i="reset"></i>
+        </button>
+        <button class="glass round theme" aria-label="切换深浅色">
+          <i data-i="moon"></i><i data-i="sun"></i>
+        </button>
+      </div>
+    </header>
+    <main class="chat">
+      <div class="history">
+        <div class="welcome">
+          <img class="avatar" src="assets/umbrella.webp" alt="撑伞的池野原" />
+          <h1>小原朵，你来啦。</h1>
+          <p>伞往你那边偏了点。今天想聊些什么？</p>
+          <div class="suggestions">
+            <button class="glass"><i data-i="rain"></i>还记得那场雨吗？</button>
+            <button class="glass">
+              <i data-i="playBox"></i>想听你的第一首投稿
+            </button>
+            <button class="glass">
+              <i data-i="smile"></i>送我一个摸摸头吧
+            </button>
+          </div>
+        </div>
+        <div id="messages" role="log" aria-label="对话记录"></div>
+      </div>
+      <form class="compose glass">
+        <textarea
+          rows="1"
+          aria-label="消息"
+          placeholder="和池野原说点什么…"
+          maxlength="1200"
+        ></textarea>
+        <button type="button" id="draftGif" aria-label="移除表情" hidden></button>
+        <button type="button" id="pickGif" class="glass round" aria-label="添加表情" aria-haspopup="dialog"><i data-i="smile"></i></button>
+        <button
+          type="submit"
+          class="glass round primary"
+          aria-label="发送消息"
+          disabled
+        >
+          <i data-i="send"></i><i data-i="stop"></i>
+        </button>
+      </form>
+      <p class="notice">
+        非官方 AI 角色演绎 · 消息由 Qwen 处理，请勿填写隐私信息
+      </p>
+    </main>
+    <dialog id="picker" aria-label="选择表情">
+      <form method="dialog"><strong>选择表情</strong><button class="glass round" aria-label="关闭">×</button></form>
+      <div id="choices"></div>
+    </dialog>
+    <dialog id="confirm">
+      <h2>开始新对话？</h2>
+      <p>当前聊天记录会被清空。</p>
+      <form method="dialog">
+        <button class="glass" value="no">取消</button
+        ><button class="glass primary" value="yes">开始新对话</button>
+      </form>
+    </dialog>
+  </body>
+</html>

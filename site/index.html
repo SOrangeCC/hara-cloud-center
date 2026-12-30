@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>池野原 Hara · 云朵中心</title>
+    <meta
+      name="description"
+      content="小原朵的云朵中心。走进池野原 Hara 的雨天故事，收藏歌曲投稿、粉丝二创和角色美图。"
+    />
+    <link rel="icon" href="assets/cloud.svg" />
+    <script>
+      let preferred = matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+      try {
+        preferred = localStorage.getItem("hara-theme") || preferred;
+      } catch {}
+      document.documentElement.dataset.theme = preferred;
+    </script>
+    <link rel="stylesheet" href="assets/outline.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="ui.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="sync.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#home" class="brand"
+        ><img class="brand-avatar" src="assets/hara-avatar.webp" alt="" />池野原Hara</a
+      >
+      <nav class="glass" aria-label="主要导航">
+        <a href="#home" aria-current="location"><i data-i="home"></i>首页</a>
+        <a href="#story"
+          ><i data-i="book"></i
+          ><span><span class="nav-extra">角色</span>故事</span></a
+        >
+        <a href="#songs"
+          ><i data-i="music"></i
+          ><span>歌曲<span class="nav-extra">投稿</span></span></a
+        >
+        <a href="#creations"
+          ><i data-i="playBox"></i
+          ><span>二创<span class="nav-extra">作品</span></span></a
+        >
+        <a href="#album"
+          ><i data-i="image"></i
+          ><span><span class="nav-extra">云朵</span>相册</span></a
+        >
+        <a href="#stickers"><i data-i="smile"></i>表情包</a>
+        <a href="ai.html" class="ai-link"><i data-i="spark"></i>AI池野原</a>
+      </nav>
+      <div class="tools">
+        <button
+          class="glass round rain-switch"
+          aria-label="雨景特效"
+          title="雨景特效"
+          aria-pressed="false"
+        >
+          <i data-i="rain"></i>
+        </button>
+        <button class="glass round theme" aria-label="切换深浅色">
+          <i data-i="moon"></i><i data-i="sun"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="home" aria-label="池野原 Hara">
+        <div class="sky"></div>
+        <div class="atmosphere" aria-hidden="true">
+          <div class="bubble b1"></div>
+          <div class="bubble b2"></div>
+          <div class="bubble b3"></div>
+          <div class="bubble b4"></div>
+          <div class="bubble b5"></div>
+          <svg
+            class="wind"
+            viewBox="0 0 1440 850"
+            preserveAspectRatio="none"
+            fill="none"
+          >
+            <path
+              d="M-56 714Q107 791 310 767C633 716 874 514 805 518C735 522 889 722 1520 251"
+              stroke="white"
+              stroke-width="1.8"
+              stroke-dasharray="6 10"
+              stroke-linecap="round"
+            />
+            <path
+              d="M-30 741C237 873 628 701 730 645M1180 621Q1398 528 1472 366"
+              stroke="white"
+              stroke-width="1.3"
+            />
+          </svg>
+          <div class="stars"></div>
+        </div>
+        <div class="figure">
+          <img
+            class="portrait"
+            src="assets/hara.avif"
+            srcset="assets/hara.avif 1192w, assets/hara-2x.webp 2384w"
+            sizes="(max-width: 760px) 90svh, 140svh"
+            fetchpriority="high"
+            alt="深蓝短发，戴着彩虹发夹、穿透明雨衣的池野原"
+          />
+        </div>
+        <div class="rainfall" aria-hidden="true"></div>
+        <div class="intro">
+          <div class="group"><i data-i="drops"></i>VirtuaReal<span></span></div>
+          <h1>
+            <img class="name" src="assets/name.svg" alt="池野原" /><img
+              class="signature"
+              src="assets/sign.svg"
+              alt="Hara"
+            />
+          </h1>
+          <p class="quote">“如果是晴天就好了呢。”</p>
+          <div class="details">
+            <button
+              class="glass medal"
+              title="复制粉丝牌名称"
+              aria-label="复制粉丝牌名称 小原朵"
+            >
+              <i data-i="badge"></i><span aria-live="polite">小原朵</span>
+            </button>
+            <a class="glass" data-link="topic" target="_blank" rel="noopener"
+              ><i data-i="hash"></i>池野原的云朵中心</a
+            >
+          </div>
+          <div class="actions">
+            <a
+              class="glass primary"
+              data-link="room"
+              target="_blank"
+              rel="noopener"
+              ><i data-i="live"></i><span id="liveLabel">进入直播间</span></a
+            >
+            <a class="glass" data-link="space" target="_blank" rel="noopener"
+              ><i data-i="bili"></i>个人空间<i data-i="external"></i
+            ></a>
+          </div>
+        </div>
+        <div id="single" class="glass" role="group" aria-label="初投稿播放器">
+          <audio preload="none" src="assets/ignore.m4a"></audio>
+          <img src="assets/BV1qY2czaEhz.jpg" alt="" />
+          <div class="track">
+            <a
+              href="https://www.bilibili.com/video/BV1qY2czaEhz/"
+              target="_blank"
+              rel="noopener"
+              title="在哔哩哔哩打开《忽略不计》"
+              >忽略不计<i data-i="external"></i
+            ></a>
+            <small>池野原 Hara · 初投稿</small>
+          </div>
+          <span class="wave" aria-hidden="true"></span>
+          <button type="button" class="listen" aria-label="播放忽略不计">
+            <i data-i="play"></i><i data-i="pause"></i>
+          </button>
+          <input
+            class="seek"
+            type="range"
+            aria-label="播放进度"
+            step="0.1"
+            min="0"
+            max="272.555"
+            value="0"
+            hidden
+          />
+        </div>
+        <a class="scroll" href="#story" aria-label="向下阅读角色故事"
+          >SCROLL<i data-i="down"></i
+        ></a>
+        <button class="glass expand" data-photo="0">
+          <i data-i="expand"></i>查看立绘
+        </button>
+      </section>
+      <section id="updates" class="wrap" hidden></section>
+      <section id="story" class="wrap">
+        <div class="scene">
+          <img
+            src="assets/rain.webp"
+            alt="雨落在透明伞上，伞骨挂着小小的太阳玩偶"
+            loading="lazy"
+          />
+        </div>
+        <div class="excerpt">
+          <span class="kicker"
+            ><i data-i="book"></i
+            ><span><span class="nav-extra">角色</span>故事</span></span
+          >
+          <h2>那场雨</h2>
+          <button class="glass read">阅读全文<i data-i="right"></i></button>
+        </div>
+      </section>
+      <section
+        id="songs"
+        class="wrap media-section"
+        aria-labelledby="songsTitle"
+      >
+        <div class="heading" id="works">
+          <div>
+            <span class="kicker">SONGS</span>
+            <h2 id="songsTitle">歌曲投稿</h2>
+          </div>
+          <button class="glass song-play" type="button">
+            <i data-i="play"></i><i data-i="pause"></i><span>播放初投稿</span>
+          </button>
+        </div>
+        <div class="grid" aria-live="polite" id="songsList"></div>
+      </section>
+      <section
+        id="creations"
+        class="wrap media-section"
+        aria-labelledby="creationsTitle"
+      >
+        <div class="heading">
+          <div>
+            <span class="kicker">FAN WORKS</span>
+            <h2 id="creationsTitle">二创作品</h2>
+          </div>
+        </div>
+        <div class="grid" aria-live="polite" id="creationsList"></div>
+      </section>
+      <section id="album" class="wrap">
+        <div class="heading">
+          <div>
+            <span class="kicker">GALLERY</span>
+            <h2>云朵相册</h2>
+          </div>
+          <a class="topic" data-link="topic" target="_blank" rel="noopener"
+            ><i data-i="hash"></i>池野原的云朵中心<i data-i="external"></i
+          ></a>
+        </div>
+        <div class="grid" id="photos"></div>
+      </section>
+      <section id="stickers" class="wrap">
+        <div class="heading">
+          <div>
+            <span class="kicker">STICKERS</span>
+            <h2>表情包</h2>
+          </div>
+          <a
+            href="assets/Hara-GIF.zip"
+            download="池野原Hara-表情包.zip"
+            class="glass bundle"
+            ><i data-i="save"></i>全部下载 <small>20 GIF</small></a
+          >
+        </div>
+        <div id="stickerList"></div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <div>
+        <a class="brand" href="#home"
+          ><img src="assets/cloud.svg" alt="" />云朵中心</a
+        >
+        <p>
+          池野原 Hara 非官方粉丝站 · 角色立绘 © VirtuaReal ·
+          作品版权归原作者所有
+        </p>
+      </div>
+      <details class="friends">
+        <summary class="glass">友情站<i data-i="down"></i></summary>
+        <div></div>
+      </details>
+      <a class="round glass top" href="#home" aria-label="返回首页"
+        ><i data-i="up"></i
+      ></a>
+    </footer>
+    <dialog id="reader" aria-labelledby="storyTitle">
+      <button class="close glass round" aria-label="关闭故事">
+        <i data-i="close"></i>
+      </button>
+      <article>
+        <img src="assets/rain.webp" alt="" />
+        <div class="prose">
+          <h2 id="storyTitle">那场雨</h2>
+          <div id="opening"></div>
+          <button class="close glass">读完了<i data-i="close"></i></button>
+        </div>
+      </article>
+    </dialog>
+    <dialog id="viewer" aria-label="相册大图">
+      <button class="close glass round" aria-label="关闭大图">
+        <i data-i="close"></i>
+      </button>
+      <div class="frame"><img id="large" alt="" /></div>
+      <a class="glass saveGif" hidden download><i data-i="save"></i>保存 GIF</a>
+      <div class="photoTools">
+        <button class="glass round prev" aria-label="上一张">
+          <i data-i="left"></i>
+        </button>
+        <span id="caption" aria-live="polite"></span>
+        <button class="glass round next" aria-label="下一张">
+          <i data-i="right"></i>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>
