@@ -36,6 +36,10 @@ window.haraSite = {
       "url": "https://hara-democrats-29.amazinghelix128.chatgpt.site/"
     },
     {
+      "name": "灯久Tokyu · 小羊信使",
+      "url": "https://tokyu.work/"
+    },
+    {
       "name": "小松绿歌单",
       "url": "https://viridis.love/"
     },
