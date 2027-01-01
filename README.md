@@ -86,7 +86,13 @@ python -B site/server.py
 
 ## 云朵歌单
 
-打开 [歌单](https://hara.qd.je/songlist.html) 搜索投稿标题、歌名或 BV 号。收藏只在当前浏览器保存。交互参考 [小松绿歌单](https://github.com/FTFwen/xiaosonglu-songlist-web)，本站独立实现，点击歌名跳转原视频。
+打开 [歌单](https://hara.qd.je/songlist.html) 搜索歌名、拼音、BV 号或个人标签。交互参考 [小松绿歌单](https://github.com/FTFwen/xiaosonglu-songlist-web)。拼音索引使用 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)，见 [MIT 许可](site/assets/pinyin-pro.LICENSE)。
+
+点击歌名在站内播放。自备音频可使用队列、连播、倍速、睡眠定时和 LRC 歌词。浏览器须支持 Document Picture-in-Picture 才能弹出独立歌词窗。没有音频的歌切使用 B 站嵌入播放器，自动连播和进度同步仅适用于音频。投稿日期与实际直播日期可能不同。
+
+访客可在听歌设置里载入本机音频和 LRC，文件以 BV 号或唯一歌名命名，仅当前页面使用。维护者可将获准公开播放的文件按 BV 号命名后放到 site/assets/audio/，运行 `python site/index_audio.py`，一起发布文件和生成的 library.js。请勿将私人曲库提交到公开仓库。
+
+收藏、歌单、评分和个人标注默认保存在浏览器，可导出 JSON。云存档与一起听使用 POST /api/music。本地 server.py 已接入，独立部署可运行 python site/music_api.py，将该路径反向代理至 127.0.0.1:4196。设置 HARA_PUBLIC_ORIGIN、HARA_MUSIC_DB 和可选的 HARA_MUSIC_PORT，数据库需置于静态目录外。其他域名需在 songlist.js 的 onlineFeatures 中加入部署主机名。限制请求大小与访问频率，监控磁盘占用。持码即可读取或修改存档，云存档最后写入 180 天后过期。一起听仅共享当前 BV 号和进度，房主停止更新一小时后过期。
 
 [歌切来源](https://space.bilibili.com/336666910/upload/video) 限 UID 336666910。只按标题中的【池歌】【池半首】收录，半首单独标记，同歌不同 BV 保留。数据快照为 site/clips.js，静态浏览不需要额外依赖。
 

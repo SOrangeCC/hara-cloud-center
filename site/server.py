@@ -19,7 +19,7 @@ ORIGINS = {f"http://{host}:{PORT}" for host in ("127.0.0.1", "localhost")}
 PUBLIC = os.environ.get("HARA_PUBLIC_ORIGIN","").rstrip("/")
 if PUBLIC:
     ORIGINS.add(PUBLIC)
-TYPES = {".m4a":"audio/mp4", ".html":"text/html; charset=utf-8", ".css":"text/css", ".js":"text/javascript; charset=utf-8",
+TYPES = {".mp3":"audio/mpeg",".flac":"audio/flac",".wav":"audio/wav",".ogg":"audio/ogg",".opus":"audio/ogg",".m4a":"audio/mp4", ".html":"text/html; charset=utf-8", ".css":"text/css", ".js":"text/javascript; charset=utf-8",
          ".jpg":"image/jpeg", ".webp":"image/webp", ".avif":"image/avif", ".gif":"image/gif",
          ".svg":"image/svg+xml", ".zip":"application/zip"}
 CAPACITY = threading.BoundedSemaphore(2)
@@ -128,7 +128,7 @@ class Handler(BaseHTTPRequestHandler):
         if "http://" + self.headers.get("Host","") not in ORIGINS:
             return self.send_error(403)
         name = urlsplit(self.path).path.lstrip("/") or "index.html"
-        if not re.fullmatch(r"(?:index|ai|songlist)\.html|(?:app|ai|data|ui|sync|clips|songlist)\.js|(?:style|ai|songlist)\.css|assets/[\w./-]+", name):
+        if not re.fullmatch(r"(?:index|ai|songlist)\.html|(?:app|ai|data|ui|sync|clips|library|songlist)\.js|(?:style|ai|songlist)\.css|assets/[\w./-]+", name):
             return self.send_error(404)
         path = (ROOT / name).resolve()
         if not path.is_relative_to(ROOT) or path.suffix not in TYPES or not path.is_file():
@@ -148,6 +148,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         scheme = urlsplit(PUBLIC).scheme if PUBLIC else "http"
         origin = scheme + "://" + self.headers.get("Host", "")
+        if self.path == "/api/music" and origin in ORIGINS:
+            from music_api import Music
+            self.music_origin = origin
+            return Music.do_POST(self)
         if self.path != "/api/chat" or origin not in ORIGINS or self.headers.get("Origin") != origin:
             return self.send_error(403)
         try:

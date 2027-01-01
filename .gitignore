@@ -17,3 +17,5 @@ Thumbs.db
 work/
 outputs/
 secrets/
+site/assets/audio/
+*.sqlite
