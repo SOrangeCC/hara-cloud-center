@@ -40,7 +40,7 @@ window.haraSite = {
       "url": "https://tokyu.work/"
     },
     {
-      "name": "TOKYU EXPRESS",
+      "name": "灯久·TOKYU EXPRESS",
       "url": "https://tokyu.express/"
     },
     {
