@@ -40,6 +40,10 @@ window.haraSite = {
       "url": "https://tokyu.work/"
     },
     {
+      "name": "TOKYU EXPRESS",
+      "url": "https://tokyu.express/"
+    },
+    {
       "name": "小松绿歌单",
       "url": "https://viridis.love/"
     },
