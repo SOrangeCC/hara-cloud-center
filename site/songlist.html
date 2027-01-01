@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云朵歌单 · 池野原 Hara</title>
+<link rel="icon" href="assets/cloud.svg">
+<script>
+let mode=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+try{mode=localStorage.getItem("hara-theme")||mode}catch{}
+document.documentElement.dataset.theme=mode;
+</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="songlist.css">
+<script defer src="data.js"></script>
+<script defer src="ui.js"></script>
+<script defer src="clips.js"></script>
+<script defer src="songlist.js"></script>
+</head>
+<body>
+<main>
+<div class="bar"><a class="glass" href="index.html#songs"><i data-i="left"></i>返回首页</a>
+<button class="glass round theme" aria-label="切换主题"><i data-i="moon"></i><i data-i="sun"></i></button></div>
+<div class="songHero">
+<img src="assets/hara-avatar.webp" alt="">
+<div><span class="kicker">HARA　/　SONG LIST</span><h1>云朵歌单</h1>
+<a href="https://space.bilibili.com/336666910/upload/video" target="_blank" rel="noopener">歌切来源 · UP 主 336666910 ↗</a></div></div>
+<div class="library glass">
+<div class="filters" aria-label="按类型筛选">
+<button data-filter="全部">全部</button><button data-filter="池歌">池歌</button>
+<button data-filter="池半首">半首</button><button data-filter="收藏">♡ 收藏</button>
+</div>
+<input type="search" placeholder="搜索歌名、投稿标题或 BV 号" aria-label="搜索歌单">
+<div class="bar stats"><span role="status"></span><button id="sort">最新投稿 ↓</button></div>
+<div id="tracks"></div>
+<p id="note">歌名直达 B 站原投稿 · 半首按「池半首」标注 · 收藏仅保存在此浏览器</p>
+</div>
+</main></body></html>

@@ -83,3 +83,18 @@ python -B site/server.py
 ## 许可与署名
 
 本仓库原创程序代码采用 [MIT](LICENSE) 许可。角色、名称、故事、签名、立绘、头像、图片、投稿、歌曲、表情及宣传影音等内容不在代码许可范围内，相关权利归各自权利人。转载或二次使用请自行确认授权。作品来源见 [站点数据](site/data.js) 和 [池野原的个人空间](https://space.bilibili.com/1353427874)。如需更正署名或移除素材，请提交 Issue 并附公开来源，请勿公开私人证明材料。
+
+## 云朵歌单
+
+打开 [歌单](https://hara.qd.je/songlist.html) 搜索投稿标题、歌名或 BV 号。收藏只在当前浏览器保存。交互参考 [小松绿歌单](https://github.com/FTFwen/xiaosonglu-songlist-web)，本站独立实现，点击歌名跳转原视频。
+
+[歌切来源](https://space.bilibili.com/336666910/upload/video) 限 UID 336666910。只按标题中的【池歌】【池半首】收录，半首单独标记，同歌不同 BV 保留。数据快照为 site/clips.js，静态浏览不需要额外依赖。
+
+在独立 Python 环境中运行以下命令更新快照。
+
+```sh
+python -m pip install bilibili-api-python==17.4.2 httpx
+python site/sync_songs.py
+```
+
+默认从最新页向前增量合并，遇到已收录记录停止。可用 --page 2 补指定页，--full 顺序补历史，--output 指定 clips.js 路径。线上每 6 小时增量更新，仓库提供发布时快照。遇到限流保留已同步数据。不会自动删除旧条目，失效链接可通过 Issue 反馈。

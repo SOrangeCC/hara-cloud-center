@@ -128,7 +128,7 @@ class Handler(BaseHTTPRequestHandler):
         if "http://" + self.headers.get("Host","") not in ORIGINS:
             return self.send_error(403)
         name = urlsplit(self.path).path.lstrip("/") or "index.html"
-        if not re.fullmatch(r"(?:index|ai)\.html|(?:app|ai|data|ui|sync)\.js|(?:style|ai)\.css|assets/[\w./-]+", name):
+        if not re.fullmatch(r"(?:index|ai|songlist)\.html|(?:app|ai|data|ui|sync|clips|songlist)\.js|(?:style|ai|songlist)\.css|assets/[\w./-]+", name):
             return self.send_error(404)
         path = (ROOT / name).resolve()
         if not path.is_relative_to(ROOT) or path.suffix not in TYPES or not path.is_file():
