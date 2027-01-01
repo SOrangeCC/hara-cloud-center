@@ -340,8 +340,7 @@ select,
 }
 #source,
 .entry small,
-#inside p,
-#embedTip {
+#inside p {
   color: var(--soft);
   font-size: 13px;
 }
@@ -363,23 +362,6 @@ audio {
   height: 36px;
   margin-top: 9px;
   display: block;
-}
-#frame iframe {
-  display: block;
-  width: 100%;
-  height: min(29dvh, 340px);
-  border: 0;
-  border-radius: 15px;
-  background: #111;
-}
-#frame {
-  margin-bottom: 10px;
-}
-#embedTip a {
-  color: var(--blue);
-}
-body.video main {
-  padding-bottom: calc(34dvh + 210px);
 }
 #caption {
   text-align: center;
@@ -513,9 +495,6 @@ body.video main {
     font-size: 13px;
     padding: 4px;
     gap: 2px;
-  }
-  #embedTip {
-    font-size: 11px;
   }
 }
 @media (max-width: 385px) {

@@ -293,13 +293,14 @@ function render() {
           : value(a) - value(b)),
     );
   else if (ascending) rows.reverse();
-  visible = cleanIds(rows.map((s) => s.bvid));
+  visible = cleanIds(rows.map((s) => s.bvid)).filter(hasAudio);
   const status = $("[role=status]");
   status.textContent =
     rows.length +
     " 条 · 半首 " +
     rows.filter((t) => t.label === "池半首").length;
-  $("#all").disabled = $("#shuffle").disabled = !rows.length;
+  status.textContent += " · 可播 " + visible.length;
+  $("#all").disabled = $("#shuffle").disabled = !visible.length;
   const list = $("#tracks");
   list.replaceChildren();
   if (!rows.length)
@@ -336,10 +337,7 @@ function render() {
       row = el("div", null, "songRow" + (current === id ? " playing" : ""));
     const listen = btn(
       "",
-      () => {
-        if (!queue.includes(id)) queue.push(id);
-        start(id);
-      },
+      () => (hasAudio(id) ? start(id) : detail(id)),
       "playTrack",
     );
     const details = el("span"),
@@ -351,7 +349,7 @@ function render() {
           ? date(t.created * 1000)
           : "池野原 Hara",
       t.duration,
-      hasAudio(id) ? "音频" : "B站",
+      hasAudio(id) ? "可播放" : "待补音源",
       m.artist,
       m.rating ? "★ " + m.rating : "",
     ].filter(Boolean);
@@ -407,9 +405,9 @@ const libraryPath = (id) =>
     : null;
 const hasAudio = (id) =>
   id === initial || localFiles.has(id) || !!libraryPath(id);
-let queue = cleanIds(read("hara-queue", [initial])),
+let queue = cleanIds(read("hara-queue", [initial])).filter(hasAudio),
   current = read("hara-current", initial);
-if (!valid(current)) current = initial;
+if (!valid(current) || !hasAudio(current)) current = initial;
 let playMode = Number(read("hara-loop", 0)) || 0,
   playingId = "",
   lastUrl = "",
@@ -425,31 +423,26 @@ function updateDock() {
       : current === initial
         ? "池野原 Hara · 初投稿"
         : "池野原 Hara · 歌切"
-    : "B 站 · " + pick(current).label;
+    : "待补音源";
   $("#like").textContent = profile.stars.includes(current) ? "♥" : "♡";
   $("#queue").textContent = "队列 " + queue.length;
   $("#loop").textContent = modes[playMode];
-  const live = playingId && (!audio.paused || !$("#frame").hidden);
-  $("#toggle").textContent = live ? (!$("#frame").hidden ? "■" : "Ⅱ") : "▶";
-  $("#toggle").ariaLabel = live
-    ? !$("#frame").hidden
-      ? "关闭视频"
-      : "暂停"
-    : "播放";
+  const live = !audio.paused;
+  $("#toggle").textContent = live ? "Ⅱ" : "▶";
+  $("#toggle").ariaLabel = live ? "暂停" : "播放";
   store("hara-queue", queue);
   store("hara-loop", playMode);
   store("hara-current", current);
 }
 function stop() {
   audio.pause();
-  $("#frame").replaceChildren();
-  $("#frame").hidden = $("#embedTip").hidden = true;
-  document.body.classList.remove("video");
+
   playingId = "";
   updateDock();
 }
 function start(id, resume = 0, autoplay = true) {
   if (!valid(id)) return;
+  if (!hasAudio(id)) return detail(id);
   if (!queue.includes(id)) queue.push(id);
   stop();
   current = playingId = id;
@@ -458,31 +451,16 @@ function start(id, resume = 0, autoplay = true) {
     URL.revokeObjectURL(lastUrl);
     lastUrl = "";
   }
-  audio.hidden = !hasAudio(id);
-  if (hasAudio(id)) {
-    audio.src = localFiles.has(id)
-      ? (lastUrl = URL.createObjectURL(localFiles.get(id)))
-      : libraryPath(id) || "assets/ignore.m4a";
-    audio.currentTime = resume;
-    if (autoplay)
-      audio.play().catch((err) => {
-        if (err.name !== "AbortError") notify("请点击播放，或检查音频格式");
-      });
-  } else {
-    const video = el("iframe");
-    video.title = pick(id).title;
-    video.allow = "autoplay; fullscreen; picture-in-picture";
-    video.allowFullscreen = true;
-    video.referrerPolicy = "strict-origin-when-cross-origin";
-    video.src =
-      "https://player.bilibili.com/player.html?bvid=" +
-      id +
-      "&page=1&autoplay=1&danmaku=0";
-    $("#frame").append(video);
-    $("#frame").hidden = $("#embedTip").hidden = false;
-    $("#embedTip a").href = url(id);
-    document.body.classList.add("video");
-  }
+  audio.hidden = false;
+  audio.src = localFiles.has(id)
+    ? (lastUrl = URL.createObjectURL(localFiles.get(id)))
+    : libraryPath(id) || "assets/ignore.m4a";
+  audio.currentTime = resume;
+  if (autoplay)
+    audio.play().catch((err) => {
+      if (err.name !== "AbortError") notify("请点击播放，或检查音频格式");
+    });
+
   if (autoplay) {
     profile.history.unshift({ id, time: Date.now() });
     profile.history.length = Math.min(500, profile.history.length);
@@ -617,7 +595,7 @@ function importFolder() {
   const input = el("input");
   input.type = "file";
   input.multiple = true;
-  input.accept = "audio/*,.lrc";
+  input.accept = "audio/*,.mp4,.m4v,.lrc";
   input.onchange = async () => {
     let count = 0,
       missed = 0;
@@ -638,7 +616,7 @@ function importFolder() {
         }
       } else if (
         file.type.startsWith("audio/") ||
-        /\.(mp3|m4a|ogg|flac|wav|aac|opus)$/i.test(file.name)
+        /\.(mp3|m4a|ogg|flac|wav|aac|opus|mp4|m4v)$/i.test(file.name)
       )
         localFiles.set(id, file);
       else {
@@ -673,7 +651,7 @@ async function loadLrc(id, file) {
 function attach(id, kind) {
   const input = el("input");
   input.type = "file";
-  input.accept = kind === "audio" ? "audio/*" : ".lrc,.txt";
+  input.accept = kind === "audio" ? "audio/*,.mp4,.m4v" : ".lrc,.txt";
   input.onchange = async () => {
     const file = input.files[0];
     if (!file) return;
@@ -697,8 +675,7 @@ function showLyrics() {
   caption.hidden = audio.hidden || !l;
   caption.textContent = l;
   if (pip && !pip.closed)
-    pip.document.body.textContent =
-      pick(current).title + " · " + (audio.hidden ? "B 站播放中" : l || "♫");
+    pip.document.body.textContent = pick(current).title + " · " + (l || "♫");
 }
 async function mini() {
   if (!window.documentPictureInPicture)
@@ -771,21 +748,25 @@ function detail(id) {
     el("p", t.original || "池野原 Hara · 歌曲投稿"),
     link,
     actions(
-      btn("播放", () => start(id)),
-      btn("下一首播放", () => {
-        if (id !== current) {
-          queue = queue.filter((x) => x !== id);
-          queue.splice(queue.indexOf(current) + 1, 0, id);
-          if (playMode === 2) playMode = 0;
-          updateDock();
-        }
-        notify("已加入队列");
-      }),
-      btn("加入队列", () => {
-        queue = cleanIds([...queue, id]);
-        updateDock();
-        notify("已加入队列");
-      }),
+      ...(hasAudio(id)
+        ? [
+            btn("播放", () => start(id)),
+            btn("下一首播放", () => {
+              if (id !== current) {
+                queue = queue.filter((x) => x !== id);
+                queue.splice(queue.indexOf(current) + 1, 0, id);
+                if (playMode === 2) playMode = 0;
+                updateDock();
+              }
+              notify("已加入队列");
+            }),
+            btn("加入队列", () => {
+              queue = cleanIds([...queue, id]);
+              updateDock();
+              notify("已加入队列");
+            }),
+          ]
+        : [el("small", "待补音源 · 可载入本地音频或 MP4，仅播放声音")]),
       btn("复制歌名", () => copy(t.title)),
       btn("复制歌名和歌手", () =>
         copy(t.title + " · " + (m.artist || "池野原 Hara")),
@@ -802,7 +783,7 @@ function detail(id) {
       "选择有权使用的文件，仅在本次页面打开期间有效。歌词跟随音频时间轴。",
     ),
     actions(
-      btn("载入音频", () => attach(id, "audio")),
+      btn("载入音频或 MP4", () => attach(id, "audio")),
       btn("载入 LRC", () => attach(id, "lyrics")),
       btn("歌词画中画", mini),
     ),
@@ -1021,7 +1002,8 @@ async function pollRoom() {
       const r = await api({ kind: "room", key: state.key });
       if (room !== state) return;
       const d = r.data;
-      if (!valid(d.id)) throw Error("本地歌单缺少这首歌，请刷新");
+      if (!valid(d.id) || !hasAudio(d.id))
+        throw Error("本机缺少这首歌的音源，已退出跟听");
       if (d.paused) {
         if (!audio.hidden) audio.pause();
         else stop();
@@ -1050,7 +1032,7 @@ function together() {
     "一起听",
     el(
       "p",
-      "房主共享当前曲目和播放进度，每 5 秒更新。音频需双方都可用；B 站只能跟随切歌，请自行点播放。房间号一小时未更新即过期。",
+      "房主共享当前曲目和播放进度，每 5 秒更新。音频需双方都可用；房间号一小时未更新即过期。",
     ),
     field,
   );
@@ -1151,7 +1133,7 @@ function settings() {
       "选择你有权使用的音频与 LRC，以歌名或 BV 号命名。同名版本请用 BV 号。文件仅在本页使用，不会上传。",
     ),
     actions(
-      btn("批量载入音频和歌词", importFolder),
+      btn("批量载入音频、MP4 和歌词", importFolder),
       btn("播放站内音频", () => {
         panel.close();
         resetFilters();
@@ -1164,7 +1146,7 @@ function settings() {
     el("h3", "播放偏好"),
     el(
       "p",
-      "循环、随机、自动切歌、进度和歌词跟随适用于音频。B 站视频请使用内嵌控件。空格播放或暂停音频，左右方向键切歌。",
+      "循环、随机、自动切歌、进度和歌词跟随适用于音频。空格播放或暂停音频，左右方向键切歌。",
     ),
     actions(
       ...[0.75, 1, 1.25, 1.5, 2].map((speed) =>

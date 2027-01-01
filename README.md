@@ -88,7 +88,7 @@ python -B site/server.py
 
 打开 [歌单](https://hara.qd.je/songlist.html) 搜索歌名、拼音、BV 号或个人标签。交互参考 [小松绿歌单](https://github.com/FTFwen/xiaosonglu-songlist-web)。拼音索引使用 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)，见 [MIT 许可](site/assets/pinyin-pro.LICENSE)。
 
-点击歌名在站内播放。自备音频可使用队列、连播、倍速、睡眠定时和 LRC 歌词。浏览器须支持 Document Picture-in-Picture 才能弹出独立歌词窗。没有音频的歌切使用 B 站嵌入播放器，自动连播和进度同步仅适用于音频。投稿日期与实际直播日期可能不同。
+点击歌名在站内播放。自备音频可使用队列、连播、倍速、睡眠定时和 LRC 歌词。浏览器须支持 Document Picture-in-Picture 才能弹出独立歌词窗。歌单只播放音频。未匹配音源的记录保留收藏功能，自动跳过。可载入本地 MP4，仅播放声音。投稿日期与实际直播日期可能不同。
 
 访客可在听歌设置里载入本机音频和 LRC，文件以 BV 号或唯一歌名命名，仅当前页面使用。维护者可将获准公开播放的文件按 BV 号命名后放到 site/assets/audio/，运行 `python site/index_audio.py`，一起发布文件和生成的 library.js。请勿将私人曲库提交到公开仓库。
 
